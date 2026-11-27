@@ -1,44 +1,85 @@
-﻿public interface ICipher
+﻿using System;
+public abstract class Figure
 {
-    string encode(string input);
-    string decode(string input);
+    protected int[] x;
+    public string color;
+     public bool isVisible;
+
+    public abstract void changeVisible(bool isVisible);
+
+
+    public abstract void HorizontalMove( int step);
+
+    public abstract void VerticalMove(int step);
+    public abstract void Print();
+   
 }
 
-public class ACipher : ICipher
+public class Point : Figure
 {
-    public string encode(string input)
+    
+    public Point(int x, int y)
     {
-        
-        char[] chars = input.ToCharArray();
-        for (int i = 0; i < chars.Length; i++)
-        {
-            if ((chars[i] >= 'a' && chars[i] < 'z') || (chars[i] >= 'A' && chars[i] < 'Z'))
-            {
-                chars[i] = (char)(chars[i] + 1);
-            }
-            else if (chars[i] == 'z' || chars[i] == 'Z')
-            {
-                chars[i] = (char)(chars[i] - 25);
-            }
-        }
-        return new string(chars);
+        this.x = new int[2] { x, y };
     }
+    
 
-    public string decode(string input)
+    public override void changeVisible(bool Visible)
     {
-        char[] chars = input.ToCharArray();
-        for (int i = 0; i < chars.Length; i++)
-        {
-            if ((chars[i] > 'a' && chars[i] <= 'z') || (chars[i] >= 'A' && chars[i] <= 'Z'))
-            {
-                chars[i] = (char)(chars[i] - 1);
-            }
-            else if (chars[i] == 'a' || chars[i] == 'A')
-            {
-                chars[i] = (char)(chars[i] + 25);
-            }
-        }
-        return new string(chars);
-       
+        isVisible = Visible;
+    }
+    public override void HorizontalMove(int step)
+    {
+        x[0] += step;
+    }
+    public override void VerticalMove(int step)
+    {
+        x[1] += step;
+    }
+    public override void Print()
+    {
+        Console.WriteLine($"Color: {color}, Visible: {isVisible}");
+        Console.WriteLine($"Coordinates: ({x[0]}, {x[1]})");
+    }
+   
+
+   
+}
+
+public class  Circle : Point
+{
+    private int radius;
+    public Circle(int x, int y, int radius) : base(x, y)
+    {
+        this.radius = radius;
+    }   
+    double Area()
+    {
+        return Math.PI * radius * radius;
+    }
+    public override void Print()
+    {
+        base.Print();
+        Console.WriteLine($"Radius: {radius}");
+    }
+}
+
+public class  Rectangle : Point
+{
+    public int width;
+    public int height;
+    public Rectangle(int x, int y, int width, int height) : base(x, y)
+    {
+        this.width = width;
+        this.height = height;
+    }
+    public override void Print()
+    {
+        base.Print();
+        Console.WriteLine($"Width: {width}, Height: {height}");
+    }
+    public double Area()
+    {
+        return width * height;
     }
 }
